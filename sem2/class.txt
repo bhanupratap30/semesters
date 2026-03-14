@@ -1,0 +1,1 @@
+the class is a user defined data type wich as its own data members and member function

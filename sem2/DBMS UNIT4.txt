@@ -1,0 +1,12 @@
+emergency situation is handled by flip flops having flags.
+flag having values 0 and 1.0 stands as red and 1 is green. red means emergency and green means executing the emergency.
+For handling emergency buses(nothing but control signals) are used.
+Emergency location/ address is stored in temporary memory- stack.
+Imp- Why stack is used? it is used because_
+1. it works on LIFO(Last in first out)
+2. POP out operation and delete operation can be done on upper side. 
+
+2-phase locking(2PL):
+
+1.Growing phase- locks are acquired.no locks released,
+2.shriking phase- locks are released, no lock acquire

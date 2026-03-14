@@ -1,0 +1,1336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Native Applications - Weeks 1-3 Complete Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .nav {
+            background: #f8f9fa;
+            padding: 20px;
+            border-bottom: 2px solid #e9ecef;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        
+        .nav-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn.active {
+            background: #764ba2;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .week-section {
+            display: none;
+        }
+        
+        .week-section.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: #667eea;
+            font-size: 2em;
+            margin: 30px 0 15px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        h3 {
+            color: #764ba2;
+            font-size: 1.5em;
+            margin: 25px 0 10px 0;
+        }
+        
+        h4 {
+            color: #555;
+            font-size: 1.2em;
+            margin: 20px 0 10px 0;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            position: relative;
+        }
+        
+        .code-label {
+            background: #667eea;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .terminal {
+            background: #1e1e1e;
+            color: #00ff00;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .success-box {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .tip-box {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        ul, ol {
+            margin: 15px 0 15px 30px;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        th {
+            background: #667eea;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .icon {
+            display: inline-block;
+            width: 30px;
+            text-align: center;
+        }
+        
+        .footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 2px solid #e9ecef;
+            color: #666;
+        }
+        
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+            font-size: 1em;
+        }
+        
+        .print-btn:hover {
+            background: #218838;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .nav, .print-btn {
+                display: none;
+            }
+            .week-section {
+                display: block !important;
+                page-break-after: always;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 20px;
+            }
+            .nav {
+                flex-direction: column;
+            }
+            .nav-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>☁️ Cloud Native Applications</h1>
+            <p>Complete Practical Guide - Weeks 1-3</p>
+            <p style="font-size: 0.9em; margin-top: 10px;">Microservices • Docker • Docker Compose</p>
+        </div>
+        
+        <div class="nav">
+            <button class="nav-btn active" onclick="showWeek('week1')">📚 Week 1-2: Microservices</button>
+            <button class="nav-btn" onclick="showWeek('week3')">🐳 Week 3: Docker Compose</button>
+            <button class="nav-btn" onclick="showWeek('overview')">📋 Overview</button>
+        </div>
+        
+        <div class="content">
+            <!-- OVERVIEW SECTION -->
+            <div id="overview" class="week-section">
+                <h2>📋 Course Overview</h2>
+                
+                <h3>🎯 Learning Objectives</h3>
+                <ul>
+                    <li>Understand microservices architecture and communication patterns</li>
+                    <li>Build REST APIs using Node.js and Express</li>
+                    <li>Implement service-to-service communication</li>
+                    <li>Containerize applications with Docker</li>
+                    <li>Orchestrate multiple services with Docker Compose</li>
+                    <li>Apply cloud-native best practices</li>
+                </ul>
+                
+                <h3>📚 Prerequisites</h3>
+                <div class="info-box">
+                    <strong>Students should have:</strong>
+                    <ul>
+                        <li>Basic programming knowledge (any language)</li>
+                        <li>Understanding of web concepts (HTTP, APIs)</li>
+                        <li>A computer with admin rights for installations</li>
+                        <li>Enthusiasm to learn! 🚀</li>
+                    </ul>
+                </div>
+                
+                <h3>🛠️ Required Software</h3>
+                <table>
+                    <tr>
+                        <th>Software</th>
+                        <th>Purpose</th>
+                        <th>Download Link</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Node.js (LTS)</strong></td>
+                        <td>JavaScript runtime for building services</td>
+                        <td>https://nodejs.org/</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Docker Desktop</strong></td>
+                        <td>Container platform</td>
+                        <td>https://www.docker.com/products/docker-desktop/</td>
+                    </tr>
+                    <tr>
+                        <td><strong>VS Code</strong></td>
+                        <td>Code editor</td>
+                        <td>https://code.visualstudio.com/</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Postman</strong></td>
+                        <td>API testing tool</td>
+                        <td>https://www.postman.com/downloads/</td>
+                    </tr>
+                </table>
+                
+                <h3>📅 Course Timeline</h3>
+                <table>
+                    <tr>
+                        <th>Week</th>
+                        <th>Topic</th>
+                        <th>Deliverables</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 1-2</strong></td>
+                        <td>Microservices Communication Patterns</td>
+                        <td>3 working microservices (Product, Order, Notification)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Week 3</strong></td>
+                        <td>Docker Compose Multi-Container Apps</td>
+                        <td>Dockerized microservices with database</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- WEEK 1-2 SECTION -->
+            <div id="week1" class="week-section active">
+                <h2>📚 Week 1-2: Microservices Communication Patterns</h2>
+                
+                <h3>🎯 Objectives</h3>
+                <div class="success-box">
+                    By the end of Week 1-2, students will be able to:
+                    <ul>
+                        <li>Understand microservices architecture</li>
+                        <li>Build REST APIs with Express.js</li>
+                        <li>Implement synchronous and asynchronous communication</li>
+                        <li>Test APIs using Postman</li>
+                        <li>Handle errors in distributed systems</li>
+                    </ul>
+                </div>
+                
+                <h3>📁 Step 1: Project Setup</h3>
+                
+                <h4>Create Project Structure</h4>
+                <div class="code-label">Terminal Commands</div>
+                <div class="terminal">
+# Create main project folder<br>
+mkdir ecommerce-microservices<br>
+cd ecommerce-microservices<br>
+<br>
+# Create folders for each service<br>
+mkdir product-service<br>
+mkdir order-service<br>
+mkdir notification-service
+                </div>
+                
+                <div class="info-box">
+                    <strong>📂 Your folder structure should look like:</strong>
+                    <pre>
+ecommerce-microservices/
+├── product-service/
+├── order-service/
+└── notification-service/
+                    </pre>
+                </div>
+                
+                <h3>🛍️ Step 2: Building Product Service</h3>
+                
+                <h4>Initialize the Service</h4>
+                <div class="terminal">
+cd product-service<br>
+npm init -y<br>
+npm install express
+                </div>
+                
+                <h4>Create server.js</h4>
+                <div class="code-label">File: product-service/server.js</div>
+                <div class="code-block">
+<pre>const express = require('express');
+const app = express();
+app.use(express.json());
+
+let products = [
+  { id: 1, name: "Laptop", price: 999, stock: 10 },
+  { id: 2, name: "Mouse", price: 25, stock: 50 },
+  { id: 3, name: "Keyboard", price: 75, stock: 30 }
+];
+
+// Get all products
+app.get('/products', (req, res) => {
+  console.log('📦 Request received: Get all products');
+  res.json(products);
+});
+
+// Get single product
+app.get('/products/:id', (req, res) => {
+  const productId = parseInt(req.params.id);
+  console.log(`📦 Request received: Get product with ID ${productId}`);
+  
+  const product = products.find(p => p.id === productId);
+  
+  if (product) {
+    res.json(product);
+  } else {
+    res.status(404).json({ error: "Product not found" });
+  }
+});
+
+// Add new product
+app.post('/products', (req, res) => {
+  console.log('📦 Request received: Create new product');
+  
+  const newProduct = {
+    id: products.length + 1,
+    name: req.body.name,
+    price: req.body.price,
+    stock: req.body.stock
+  };
+  
+  products.push(newProduct);
+  res.status(201).json(newProduct);
+});
+
+const PORT = 3001;
+app.listen(PORT, () => {
+  console.log(`✅ Product Service is running on http://localhost:${PORT}`);
+  console.log(`📦 Try: http://localhost:${PORT}/products`);
+});</pre>
+                </div>
+                
+                <h4>Test Product Service</h4>
+                <div class="terminal">
+node server.js
+                </div>
+                
+                <div class="success-box">
+                    <strong>✅ Success! You should see:</strong><br>
+                    <code>✅ Product Service is running on http://localhost:3001</code>
+                </div>
+                
+                <h3>🛒 Step 3: Building Order Service</h3>
+                
+                <h4>Initialize Order Service</h4>
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong> Open a NEW terminal window (keep Product Service running!)
+                </div>
+                
+                <div class="terminal">
+cd order-service<br>
+npm init -y<br>
+npm install express axios
+                </div>
+                
+                <h4>Create server.js</h4>
+                <div class="code-label">File: order-service/server.js</div>
+                <div class="code-block">
+<pre>const express = require('express');
+const axios = require('axios');
+const app = express();
+app.use(express.json());
+
+let orders = [];
+
+const PRODUCT_SERVICE_URL = 'http://localhost:3001';
+const NOTIFICATION_SERVICE_URL = 'http://localhost:3003';
+
+app.post('/orders', async (req, res) => {
+  console.log('🛒 New order request received');
+  
+  try {
+    console.log(`📞 Calling Product Service for product ${req.body.productId}`);
+    
+    const productResponse = await axios.get(
+      `${PRODUCT_SERVICE_URL}/products/${req.body.productId}`
+    );
+    
+    const product = productResponse.data;
+    console.log(`✅ Product found: ${product.name}`);
+    
+    if (product.stock < req.body.quantity) {
+      return res.status(400).json({ 
+        error: "Not enough stock available" 
+      });
+    }
+    
+    const totalPrice = product.price * req.body.quantity;
+    
+    const order = {
+      id: orders.length + 1,
+      productId: product.id,
+      productName: product.name,
+      quantity: req.body.quantity,
+      totalPrice: totalPrice,
+      customerEmail: req.body.customerEmail,
+      status: 'confirmed',
+      timestamp: new Date().toISOString()
+    };
+    
+    orders.push(order);
+    console.log(`✅ Order created: #${order.id}`);
+    
+    console.log('📧 Sending notification...');
+    axios.post(`${NOTIFICATION_SERVICE_URL}/notify`, {
+      orderId: order.id,
+      customerEmail: order.customerEmail,
+      message: `Order confirmed! ${order.quantity}x ${order.productName} - Total: $${order.totalPrice}`
+    }).catch(err => {
+      console.log('⚠️  Notification failed (but order is still valid):', err.message);
+    });
+    
+    res.status(201).json(order);
+    
+  } catch (error) {
+    console.error('❌ Error creating order:', error.message);
+    
+    if (error.response && error.response.status === 404) {
+      res.status(404).json({ error: "Product not found" });
+    } else {
+      res.status(500).json({ 
+        error: "Failed to create order",
+        details: error.message 
+      });
+    }
+  }
+});
+
+app.get('/orders', (req, res) => {
+  console.log('🛒 Request: Get all orders');
+  res.json(orders);
+});
+
+const PORT = 3002;
+app.listen(PORT, () => {
+  console.log(`✅ Order Service is running on http://localhost:${PORT}`);
+});</pre>
+                </div>
+                
+                <h3>📧 Step 4: Building Notification Service</h3>
+                
+                <h4>Initialize Notification Service</h4>
+                <div class="warning-box">
+                    <strong>⚠️ Important:</strong> Open a THIRD terminal window!
+                </div>
+                
+                <div class="terminal">
+cd notification-service<br>
+npm init -y<br>
+npm install express
+                </div>
+                
+                <h4>Create server.js</h4>
+                <div class="code-label">File: notification-service/server.js</div>
+                <div class="code-block">
+<pre>const express = require('express');
+const app = express();
+app.use(express.json());
+
+let notifications = [];
+
+app.post('/notify', (req, res) => {
+  console.log('📧 ================================');
+  console.log('📧 NEW NOTIFICATION RECEIVED');
+  console.log('📧 ================================');
+  console.log(`📧 Order ID: ${req.body.orderId}`);
+  console.log(`📧 Email: ${req.body.customerEmail}`);
+  console.log(`📧 Message: ${req.body.message}`);
+  console.log('📧 ================================');
+  
+  const notification = {
+    id: notifications.length + 1,
+    orderId: req.body.orderId,
+    email: req.body.customerEmail,
+    message: req.body.message,
+    sentAt: new Date().toISOString(),
+    status: 'sent'
+  };
+  
+  notifications.push(notification);
+  
+  setTimeout(() => {
+    console.log('✅ Notification processed successfully!');
+  }, 1000);
+  
+  res.json({ 
+    status: 'notification sent',
+    notificationId: notification.id
+  });
+});
+
+app.get('/notifications', (req, res) => {
+  res.json(notifications);
+});
+
+const PORT = 3003;
+app.listen(PORT, () => {
+  console.log(`✅ Notification Service is running on http://localhost:${PORT}`);
+  console.log(`📧 Ready to send notifications!`);
+});</pre>
+                </div>
+                
+                <h3>🧪 Step 5: Testing the Complete System</h3>
+                
+                <div class="info-box">
+                    <strong>✅ You should now have THREE services running:</strong>
+                    <ul>
+                        <li>Terminal 1: Product Service (port 3001)</li>
+                        <li>Terminal 2: Order Service (port 3002)</li>
+                        <li>Terminal 3: Notification Service (port 3003)</li>
+                    </ul>
+                </div>
+                
+                <h4>Test 1: View Products</h4>
+                <div class="success-box">
+                    <strong>In Postman:</strong><br>
+                    Method: <code>GET</code><br>
+                    URL: <code>http://localhost:3001/products</code><br>
+                    Click "Send"
+                </div>
+                
+                <h4>Test 2: Create an Order (The Magic Moment!)</h4>
+                <div class="success-box">
+                    <strong>In Postman:</strong><br>
+                    Method: <code>POST</code><br>
+                    URL: <code>http://localhost:3002/orders</code><br>
+                    Body (select "raw" and "JSON"):
+                    <div class="code-block">
+<pre>{
+  "productId": 1,
+  "quantity": 2,
+  "customerEmail": "student@example.com"
+}</pre>
+                    </div>
+                </div>
+                
+                <h4>What Happens?</h4>
+                <div class="info-box">
+                    <strong>Communication Flow:</strong>
+                    <ol>
+                        <li>Order Service receives your request</li>
+                        <li>Order Service calls Product Service to get product info</li>
+                        <li>Order Service calculates total price</li>
+                        <li>Order Service creates the order</li>
+                        <li>Order Service calls Notification Service</li>
+                        <li>Notification Service logs the notification</li>
+                        <li>You receive the order confirmation!</li>
+                    </ol>
+                </div>
+                
+                <h3>🧪 Experiments for Students</h3>
+                
+                <h4>Experiment 1: Service Failure</h4>
+                <div class="tip-box">
+                    <strong>Task:</strong> Stop Product Service (Ctrl+C in Terminal 1) and try creating an order.<br>
+                    <strong>Question:</strong> What error do you get? Why?
+                </div>
+                
+                <h4>Experiment 2: Notification Failure</h4>
+                <div class="tip-box">
+                    <strong>Task:</strong> Stop Notification Service and try creating an order.<br>
+                    <strong>Question:</strong> Does the order still get created? Why?
+                </div>
+                
+                <h3>🎓 Key Concepts</h3>
+                
+                <h4>Synchronous Communication</h4>
+                <div class="info-box">
+                    <strong>Order Service → Product Service</strong><br>
+                    • Order Service WAITS for Product Service response<br>
+                    • If Product Service is down, order creation fails<br>
+                    • Use when: You need the data immediately
+                </div>
+                
+                <h4>Asynchronous Communication</h4>
+                <div class="info-box">
+                    <strong>Order Service → Notification Service</strong><br>
+                    • Order Service DOESN'T wait for notification<br>
+                    • If Notification Service is down, order still succeeds<br>
+                    • Use when: The operation is not critical for the main flow
+                </div>
+                
+                <h3>📝 Assignment</h3>
+                
+                <div class="warning-box">
+                    <strong>Part A: Modify Product Service</strong><br>
+                    Add a new endpoint to update product stock:
+                    <div class="code-block">
+<pre>app.put('/products/:id/stock', (req, res) => {
+  // Find product
+  // Update stock
+  // Return updated product
+});</pre>
+                    </div>
+                </div>
+                
+                <div class="warning-box">
+                    <strong>Part B: Enhance Order Service</strong><br>
+                    Add validation to check if quantity is positive
+                </div>
+                
+                <div class="warning-box">
+                    <strong>Part C: Add New Feature</strong><br>
+                    Create a new endpoint to cancel an order:<br>
+                    • Route: <code>DELETE /orders/:id</code><br>
+                    • Should change order status to 'cancelled'<br>
+                    • Should send a cancellation notification
+                </div>
+                
+                <h3>🐛 Common Issues and Solutions</h3>
+                
+                <table>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Solution</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Port already in use</strong></td>
+                        <td>Close other programs using that port or change port number in code</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ECONNREFUSED</strong></td>
+                        <td>Make sure all services are running. Check terminal outputs.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cannot GET /orders</strong></td>
+                        <td>Make sure you're using POST method (not GET) in Postman</td>
+                    </tr>
+                    <tr>
+                        <td><strong>npm: command not found</strong></td>
+                        <td>Node.js isn't installed properly. Reinstall from nodejs.org</td>
+                    </tr>
+                </table>
+            </div>
+            
+            <!-- WEEK 3 SECTION -->
+            <div id="week3" class="week-section">
+                <h2>🐳 Week 3: Docker Compose Multi-Container Application</h2>
+                
+                <h3>🎯 Objectives</h3>
+                <div class="success-box">
+                    By the end of Week 3, students will be able to:
+                    <ul>
+                        <li>Understand Docker containers and images</li>
+                        <li>Write Dockerfiles for Node.js applications</li>
+                        <li>Use Docker Compose to orchestrate multiple services</li>
+                        <li>Configure service networking and communication</li>
+                        <li>Integrate databases with microservices</li>
+                        <li>Debug containerized applications</li>
+                    </ul>
+                </div>
+                
+                <h3>📚 Understanding Docker</h3>
+                
+                <h4>What is Docker?</h4>
+                <div class="info-box">
+                    <strong>Think of Docker like a shipping container for software:</strong>
+                    <ul>
+                        <li>Just like shipping containers hold goods and can be transported anywhere</li>
+                        <li>Docker containers hold your application and can run anywhere</li>
+                        <li>Each container is isolated (like separate apartments in a building)</li>
+                    </ul>
+                </div>
+                
+                <h4>Key Concepts</h4>
+                <table>
+                    <tr>
+                        <th>Concept</th>
+                        <th>Description</th>
+                        <th>Analogy</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Image</strong></td>
+                        <td>Blueprint/recipe for creating containers</td>
+                        <td>Recipe for a cake</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Container</strong></td>
+                        <td>Running instance of an image</td>
+                        <td>The actual baked cake</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dockerfile</strong></td>
+                        <td>Text file with instructions to build an image</td>
+                        <td>Written recipe instructions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Docker Compose</strong></td>
+                        <td>Tool to manage multiple containers</td>
+                        <td>Kitchen manager coordinating multiple chefs</td>
+                    </tr>
+                </table>
+                
+                <h3>🐳 Step 1: Create Dockerfile for Product Service</h3>
+                
+                <h4>Understanding Dockerfile</h4>
+                <div class="code-label">File: product-service/Dockerfile</div>
+                <div class="code-block">
+<pre># Start with a base image that has Node.js installed
+FROM node:18-alpine
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy package.json and package-lock.json first
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy all other files
+COPY . .
+
+# Expose port 3001
+EXPOSE 3001
+
+# Command to run when container starts
+CMD ["node", "server.js"]</pre>
+                </div>
+                
+                <h4>Understanding Each Line</h4>
+                <table>
+                    <tr>
+                        <th>Command</th>
+                        <th>What It Does</th>
+                    </tr>
+                    <tr>
+                        <td><code>FROM node:18-alpine</code></td>
+                        <td>Start with Node.js 18 on Alpine Linux (lightweight)</td>
+                    </tr>
+                    <tr>
+                        <td><code>WORKDIR /app</code></td>
+                        <td>Set working directory to /app (like "cd /app")</td>
+                    </tr>
+                    <tr>
+                        <td><code>COPY package*.json ./</code></td>
+                        <td>Copy package files to container (for dependency installation)</td>
+                    </tr>
+                    <tr>
+                        <td><code>RUN npm install</code></td>
+                        <td>Install all Node.js dependencies</td>
+                    </tr>
+                    <tr>
+                        <td><code>COPY . .</code></td>
+                        <td>Copy all remaining files from your computer to container</td>
+                    </tr>
+                    <tr>
+                        <td><code>EXPOSE 3001</code></td>
+                        <td>Document that this container uses port 3001</td>
+                    </tr>
+                    <tr>
+                        <td><code>CMD ["node", "server.js"]</code></td>
+                        <td>Command to run when container starts</td>
+                    </tr>
+                </table>
+                
+                <h4>Create .dockerignore</h4>
+                <div class="code-label">File: product-service/.dockerignore</div>
+                <div class="code-block">
+<pre>node_modules
+npm-debug.log
+.DS_Store
+.env</pre>
+                </div>
+                
+                <div class="info-box">
+                    <strong>Why .dockerignore?</strong><br>
+                    We don't want to copy node_modules (will be installed fresh in container). This keeps the image smaller and build faster.
+                </div>
+                
+                <h3>🔧 Step 2: Update Service Code for Docker</h3>
+                
+                <h4>Problem with Current Code</h4>
+                <div class="warning-box">
+                    In Week 1-2, services used <code>localhost</code> to communicate.<br>
+                    <strong>This won't work in Docker!</strong> Each container has its own localhost.
+                </div>
+                
+                <h4>Solution: Use Environment Variables</h4>
+                <div class="code-label">Update order-service/server.js</div>
+                <div class="code-block">
+<pre>// OLD (Week 1-2):
+// const PRODUCT_SERVICE_URL = 'http://localhost:3001';
+
+// NEW (Docker):
+const PRODUCT_SERVICE_URL = process.env.PRODUCT_SERVICE_URL || 'http://localhost:3001';
+const NOTIFICATION_SERVICE_URL = process.env.NOTIFICATION_SERVICE_URL || 'http://localhost:3003';</pre>
+                </div>
+                
+                <h3>🎼 Step 3: Create Docker Compose File</h3>
+                
+                <div class="code-label">File: ecommerce-microservices/docker-compose.yml</div>
+                <div class="code-block">
+<pre>services:
+  
+  # Product Service
+  product-service:
+    build: ./product-service
+    container_name: product-service
+    ports:
+      - "3001:3001"
+    networks:
+      - ecommerce-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3001/products"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Order Service
+  order-service:
+    build: ./order-service
+    container_name: order-service
+    ports:
+      - "3002:3002"
+    environment:
+      - PRODUCT_SERVICE_URL=http://product-service:3001
+      - NOTIFICATION_SERVICE_URL=http://notification-service:3003
+    depends_on:
+      - product-service
+      - notification-service
+    networks:
+      - ecommerce-network
+
+  # Notification Service
+  notification-service:
+    build: ./notification-service
+    container_name: notification-service
+    ports:
+      - "3003:3003"
+    networks:
+      - ecommerce-network
+
+networks:
+  ecommerce-network:
+    driver: bridge</pre>
+                </div>
+                
+                <h4>Understanding docker-compose.yml</h4>
+                <table>
+                    <tr>
+                        <th>Section</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><code>services:</code></td>
+                        <td>List all your microservices here</td>
+                    </tr>
+                    <tr>
+                        <td><code>build: ./product-service</code></td>
+                        <td>Tell Docker to build an image from this folder</td>
+                    </tr>
+                    <tr>
+                        <td><code>ports: "3001:3001"</code></td>
+                        <td>Map port 3001 on your computer to port 3001 in container</td>
+                    </tr>
+                    <tr>
+                        <td><code>environment:</code></td>
+                        <td>Set environment variables for the container</td>
+                    </tr>
+                    <tr>
+                        <td><code>depends_on:</code></td>
+                        <td>Start this service AFTER other services</td>
+                    </tr>
+                    <tr>
+                        <td><code>networks:</code></td>
+                        <td>Connect containers so they can communicate</td>
+                    </tr>
+                </table>
+                
+                <h3>🚀 Step 4: Building and Running</h3>
+                
+                <h4>Build the Images</h4>
+                <div class="terminal">
+docker-compose build
+                </div>
+                
+                <div class="info-box">
+                    <strong>What happens?</strong>
+                    <ul>
+                        <li>Docker reads docker-compose.yml</li>
+                        <li>For each service, it finds the Dockerfile</li>
+                        <li>Builds an image for each service</li>
+                        <li>Downloads Node.js base image (first time only)</li>
+                    </ul>
+                    This may take 2-5 minutes the first time!
+                </div>
+                
+                <h4>Start All Services</h4>
+                <div class="terminal">
+docker-compose up
+                </div>
+                
+                <div class="success-box">
+                    <strong>🎉 Success! You'll see logs from ALL services:</strong><br>
+                    <code>product-service      | ✅ Product Service is running...</code><br>
+                    <code>order-service        | ✅ Order Service is running...</code><br>
+                    <code>notification-service | ✅ Notification Service is running...</code>
+                </div>
+                
+                <h4>Run in Background</h4>
+                <div class="terminal">
+docker-compose up -d
+                </div>
+                <div class="info-box"><code>-d</code> = detached mode (runs in background)</div>
+                
+                <h3>🔍 Step 5: Docker Compose Commands</h3>
+                
+                <h4>Essential Commands</h4>
+                <table>
+                    <tr>
+                        <th>Command</th>
+                        <th>Purpose</th>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose build</code></td>
+                        <td>Build all images</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose up</code></td>
+                        <td>Start all services (see logs)</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose up -d</code></td>
+                        <td>Start in background</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose down</code></td>
+                        <td>Stop and remove all containers</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose ps</code></td>
+                        <td>List running containers</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose logs</code></td>
+                        <td>View logs from all services</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose logs -f</code></td>
+                        <td>Follow logs (live updates)</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose restart service-name</code></td>
+                        <td>Restart a specific service</td>
+                    </tr>
+                    <tr>
+                        <td><code>docker-compose exec service-name sh</code></td>
+                        <td>Open shell inside container</td>
+                    </tr>
+                </table>
+                
+                <h3>🌐 Understanding Docker Networking</h3>
+                
+                <h4>How Services Find Each Other</h4>
+                <div class="info-box">
+                    When you use Docker Compose:
+                    <ol>
+                        <li>Docker creates a network called <code>ecommerce-network</code></li>
+                        <li>Each container gets an IP address (e.g., 172.18.0.2)</li>
+                        <li>Built-in DNS translates service names to IPs</li>
+                    </ol>
+                    
+                    <strong>Example:</strong><br>
+                    <code>order-service calls: http://product-service:3001</code><br>
+                    → Docker DNS resolves to: <code>http://172.18.0.2:3001</code><br>
+                    → Request reaches product-service container
+                </div>
+                
+                <h3>🧪 Experiments for Students</h3>
+                
+                <h4>Experiment 1: Scale Services</h4>
+                <div class="terminal">
+docker-compose up -d --scale order-service=3
+                </div>
+                <div class="tip-box">
+                    <strong>Question:</strong> What happens? Why do we get a port conflict?
+                </div>
+                
+                <h4>Experiment 2: Restart a Service</h4>
+                <div class="terminal">
+# Stop order service<br>
+docker-compose stop order-service<br>
+<br>
+# Try to create an order - it should fail!<br>
+<br>
+# Start it again<br>
+docker-compose start order-service
+                </div>
+                
+                <h4>Experiment 3: View Logs</h4>
+                <div class="terminal">
+# View all logs<br>
+docker-compose logs<br>
+<br>
+# View logs of one service<br>
+docker-compose logs product-service<br>
+<br>
+# Follow logs live<br>
+docker-compose logs -f
+                </div>
+                
+                <h4>Experiment 4: Execute Commands Inside Container</h4>
+                <div class="terminal">
+# Open shell in product-service<br>
+docker-compose exec product-service sh<br>
+<br>
+# Now you're INSIDE the container!<br>
+# Try: pwd, ls, cat server.js, node --version<br>
+# Exit with: exit
+                </div>
+                
+                <h3>🗄️ Step 6: Adding PostgreSQL Database</h3>
+                
+                <h4>Add PostgreSQL to docker-compose.yml</h4>
+                <div class="code-label">Update docker-compose.yml</div>
+                <div class="code-block">
+<pre>services:
+  # ... existing services ...
+
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15-alpine
+    container_name: postgres-db
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password123
+      - POSTGRES_DB=ecommerce
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - ecommerce-network
+
+volumes:
+  postgres-data:</pre>
+                </div>
+                
+                <h4>Update Product Service to Use Database</h4>
+                <div class="warning-box">
+                    <strong>Install PostgreSQL library:</strong><br>
+                    Add to <code>product-service/package.json</code>:
+                    <div class="code-block">
+<pre>"dependencies": {
+  "express": "^4.18.2",
+  "pg": "^8.11.0"
+}</pre>
+                    </div>
+                </div>
+                
+                <h4>Update Environment Variables</h4>
+                <div class="code-label">Update product-service in docker-compose.yml</div>
+                <div class="code-block">
+<pre>product-service:
+  build: ./product-service
+  container_name: product-service
+  ports:
+    - "3001:3001"
+  environment:
+    - DB_HOST=postgres
+    - DB_NAME=ecommerce
+    - DB_USER=postgres
+    - DB_PASSWORD=password123
+  depends_on:
+    - postgres
+  networks:
+    - ecommerce-network</pre>
+                </div>
+                
+                <h3>🐛 Common Issues and Solutions</h3>
+                
+                <table>
+                    <tr>
+                        <th>Issue</th>
+                        <th>Solution</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Port already in use</strong></td>
+                        <td>Stop the process using the port or change port mapping in docker-compose.yml</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cannot connect to service</strong></td>
+                        <td>Check all services are running: <code>docker-compose ps</code><br>
+                        Verify service names match in environment variables</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Changes not reflected</strong></td>
+                        <td>Rebuild the service: <code>docker-compose up --build</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Database data persists</strong></td>
+                        <td>Remove volumes: <code>docker-compose down -v</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Out of disk space</strong></td>
+                        <td>Clean up: <code>docker system prune</code></td>
+                    </tr>
+                </table>
+                
+                <h3>📝 Assignment</h3>
+                
+                <div class="warning-box">
+                    <strong>Part A: Add Redis Cache</strong><br>
+                    Add Redis to docker-compose.yml and modify product-service to cache product data.
+                </div>
+                
+                <div class="warning-box">
+                    <strong>Part B: Health Check Implementation</strong><br>
+                    Add <code>/health</code> endpoints to all services and update health checks in docker-compose.yml.
+                </div>
+                
+                <div class="warning-box">
+                    <strong>Part C: Environment-Specific Configs</strong><br>
+                    Create separate docker-compose files:<br>
+                    • docker-compose.yml (base)<br>
+                    • docker-compose.dev.yml (development)<br>
+                    • docker-compose.prod.yml (production)
+                </div>
+                
+                <h3>💡 Pro Tips</h3>
+                
+                <div class="success-box">
+                    <ul>
+                        <li>Use <code>docker-compose up --build</code> when you change code</li>
+                        <li>Name your containers for easier debugging</li>
+                        <li>Use volumes for databases to persist data</li>
+                        <li>Check logs first when debugging</li>
+                        <li>Use health checks to automatically restart failed services</li>
+                        <li>Keep images small by using alpine base images</li>
+                    </ul>
+                </div>
+                
+                <h3>🎓 Learning Outcomes</h3>
+                
+                <div class="success-box">
+                    After Week 3, students should understand:
+                    <ul>
+                        <li>✅ What Docker containers and images are</li>
+                        <li>✅ How to write a Dockerfile</li>
+                        <li>✅ What Docker Compose is and why it's useful</li>
+                        <li>✅ How to orchestrate multiple services</li>
+                        <li>✅ Docker networking and service discovery</li>
+                        <li>✅ How to debug containerized applications</li>
+                        <li>✅ How to persist data with volumes</li>
+                        <li>✅ Basic Docker commands and troubleshooting</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>📚 Additional Resources</h3>
+            <p>
+                <strong>Docker Documentation:</strong> https://docs.docker.com/<br>
+                <strong>Node.js Documentation:</strong> https://nodejs.org/docs/<br>
+                <strong>Express.js Guide:</strong> https://expressjs.com/<br>
+                <strong>Postman Learning Center:</strong> https://learning.postman.com/
+            </p>
+            <hr style="margin: 20px 0; border: none; border-top: 1px solid #ddd;">
+            <p style="color: #999;">
+                Cloud Native Applications Course Material<br>
+                Weeks 1-3: Microservices & Docker<br>
+                © 2025 - For Educational Use
+            </p>
+        </div>
+    </div>
+    
+    <button class="print-btn" onclick="window.print()">🖨️ Print/Save as PDF</button>
+    
+    <script>
+        function showWeek(weekId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.week-section');
+            sections.forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(weekId).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
